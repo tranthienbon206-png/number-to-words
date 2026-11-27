@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number to Words - Chuyển đổi số thành chữ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #bfdbfe;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <header class="border-b border-slate-200 bg-white">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+            <a href="#" class="flex items-center gap-3 font-bold text-slate-900">
+                <span
+                    class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-lg text-white">N</span>
+                <span>Number to Words</span>
+            </a>
+
+            <span class="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-blue-700">
+                Công cụ miễn phí
+            </span>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 py-12">
+
+        <section class="mx-auto mb-10 max-w-3xl text-center">
+            <div
+                class="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-medium text-blue-700">
+                <span class="h-2 w-2 rounded-full bg-blue-500"></span>
+                Chuyển đổi nhanh chóng và chính xác
+            </div>
+
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+                Chuyển đổi số thành chữ
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600">
+                Chuyển các con số thành chữ tiếng Việt nhanh chóng.
+                Hữu ích khi viết hóa đơn, chứng từ và các văn bản liên quan.
+            </p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+            <div>
+                <label for="numberInput" class="mb-2 block text-sm font-semibold text-slate-700">
+                    Nhập số cần chuyển đổi
+                </label>
+
+                <input type="text" id="numberInput" inputmode="numeric" placeholder="Ví dụ: 1234567"
+                    class="w-full rounded-xl border border-slate-300 px-4 py-4 text-lg outline-none transition focus:border-blue-500">
+
+                <p class="mt-2 text-xs text-slate-500">
+                    Có thể nhập số âm và sử dụng dấu chấm, dấu phẩy để phân cách hàng nghìn.
+                </p>
+            </div>
+
+            <div class="mt-5">
+                <label class="flex cursor-pointer items-center gap-3 rounded-xl bg-slate-50 p-4">
+                    <input type="checkbox" id="currencyMode" class="h-4 w-4 accent-blue-600">
+
+                    <span>
+                        <span class="block text-sm font-semibold text-slate-800">
+                            Chuyển đổi thành số tiền
+                        </span>
+                        <span class="block text-xs text-slate-500">
+                            Thêm đơn vị đồng vào kết quả
+                        </span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <button id="convertBtn"
+                    class="flex-1 rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white transition hover:bg-blue-700">
+                    Chuyển đổi ngay
+                </button>
+
+                <button id="clearBtn"
+                    class="rounded-xl border border-slate-300 px-6 py-3.5 font-semibold text-slate-700 transition hover:bg-slate-50">
+                    Xóa dữ liệu
+                </button>
+            </div>
+
+            <div class="mt-8">
+                <div class="mb-3 flex items-center justify-between">
+                    <h2 class="text-lg font-semibold text-slate-900">
+                        Kết quả chuyển đổi
+                    </h2>
+
+                    <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
+                        Kết quả
+                    </span>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+                    <p class="mb-3 text-xs font-medium uppercase tracking-wider text-slate-500">
+                        Số bằng chữ
+                    </p>
+
+                    <div id="result" class="min-h-16 break-words text-lg font-semibold leading-8 text-slate-800"
+                        aria-live="polite">
+                        Kết quả sẽ hiển thị tại đây.
+                    </div>
+
+                    <div class="mt-5 flex justify-end border-t border-slate-200 pt-4">
+                        <button id="copyBtn"
+                            class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50">
+                            Sao chép kết quả
+                        </button>
+                    </div>
+                </div>
+
+                <p id="message" class="mt-3 min-h-5 text-sm text-green-700" role="status"></p>
+            </div>
+
+        </section>
+
+        <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 class="mb-4 text-lg font-semibold text-slate-900">
+                Ví dụ chuyển đổi
+            </h2>
+
+            <div class="space-y-3">
+
+                <button
+                    class="example-btn flex w-full items-center justify-between rounded-xl bg-slate-50 p-4 text-left transition hover:bg-blue-50"
+                    data-number="125">
+                    <span class="text-sm font-medium text-slate-700">125</span>
+                    <span class="text-sm text-blue-600">Thử ngay →</span>
+                </button>
+
+                <button
+                    class="example-btn flex w-full items-center justify-between rounded-xl bg-slate-50 p-4 text-left transition hover:bg-blue-50"
+                    data-number="1500000">
+                    <span class="text-sm font-medium text-slate-700">1.500.000</span>
+                    <span class="text-sm text-blue-600">Thử ngay →</span>
+                </button>
+
+                <button
+                    class="example-btn flex w-full items-center justify-between rounded-xl bg-slate-50 p-4 text-left transition hover:bg-blue-50"
+                    data-number="250000000">
+                    <span class="text-sm font-medium text-slate-700">250.000.000</span>
+                    <span class="text-sm text-blue-600">Thử ngay →</span>
+                </button>
+
+            </div>
+        </section>
+
+        <section class="mt-10 grid gap-4 sm:grid-cols-3">
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                    ⚡
+                </div>
+                <h3 class="font-semibold text-slate-900">Nhanh chóng</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                    Chuyển đổi số thành chữ chỉ trong vài giây.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                    ✓
+                </div>
+                <h3 class="font-semibold text-slate-900">Dễ sử dụng</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                    Giao diện đơn giản, thao tác dễ dàng.
+                </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <div
+                    class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-xl text-blue-600">
+                    ♡
+                </div>
+                <h3 class="font-semibold text-slate-900">Miễn phí</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">
+                    Không cần tài khoản, không mất phí sử dụng.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="mt-12 border-t border-slate-200 bg-white">
+        <div class="mx-auto max-w-6xl px-5 py-6 text-center text-sm text-slate-500">
+            © 2026 Number to Words. Công cụ chuyển đổi số thành chữ.
+        </div>
+    </footer>
+
+    <script>
+        const numberInput = document.getElementById("numberInput");
+        const currencyMode = document.getElementById("currencyMode");
+        const result = document.getElementById("result");
+        const message = document.getElementById("message");
+
+        const units = [
+            "",
+            "nghìn",
+            "triệu",
+            "tỷ",
+            "nghìn tỷ",
+            "triệu tỷ"
+        ];
+
+        const digits = [
+            "không",
+            "một",
+            "hai",
+            "ba",
+            "bốn",
+            "năm",
+            "sáu",
+            "bảy",
+            "tám",
+            "chín"
+        ];
+
+        function readThree(number, full = false) {
+            const hundred = Math.floor(number / 100);
+            const ten = Math.floor((number % 100) / 10);
+            const unit = number % 10;
+
+            const parts = [];
+
+            if (hundred > 0) {
+                parts.push(digits[hundred] + " trăm");
+            } else if (full) {
+                parts.push("không trăm");
+            }
+
+            if (ten > 1) {
+                parts.push(digits[ten] + " mươi");
+
+                if (unit === 1) {
+                    parts.push("mốt");
+                } else if (unit === 4) {
+                    parts.push("tư");
+                } else if (unit === 5) {
+                    parts.push("lăm");
+                } else if (unit > 0) {
+                    parts.push(digits[unit]);
+                }
+
+            } else if (ten === 1) {
+                parts.push("mười");
+
+                if (unit === 5) {
+                    parts.push("lăm");
+                } else if (unit > 0) {
+                    parts.push(digits[unit]);
+                }
+
+            } else if (unit > 0) {
+                if (hundred > 0 || full) {
+                    parts.push("lẻ");
+                }
+
+                parts.push(digits[unit]);
+            }
+
+            return parts.join(" ");
+        }
+
+        function numberToWords(value) {
+            let number = BigInt(value);
+
+            if (number === 0n) {
+                return "Không";
+            }
+
+            const negative = number < 0n;
+
+            if (negative) {
+                number = -number;
+            }
+
+            const groups = [];
+
+            while (number > 0n) {
+                groups.push(Number(number % 1000n));
+                number = number / 1000n;
+            }
+
+            if (groups.length > units.length) {
+                throw new Error("Số quá lớn để chuyển đổi.");
+            }
+
+            const parts = [];
+
+            for (let i = groups.length - 1; i >= 0; i--) {
+                if (groups[i] === 0) {
+                    continue;
+                }
+
+                const full = i > 0 && groups[i] < 100;
+                const text = readThree(groups[i], full);
+
+                parts.push(text + (units[i] ? " " + units[i] : ""));
+            }
+
+            let output = parts.join(" ");
+
+            if (negative) {
+                output = "âm " + output;
+            }
+
+            return output.charAt(0).toUpperCase() + output.slice(1);
+        }
+
+        function convertNumber() {
+            const raw = numberInput.value.trim();
+            message.textContent = "";
+
+            if (!raw) {
+                result.textContent = "Vui lòng nhập số cần chuyển đổi.";
+                message.textContent = "Bạn chưa nhập dữ liệu.";
+                return;
+            }
+
+            let value = raw.replace(/[\s.,_]/g, "");
+
+            if (!/^-?\d+$/.test(value)) {
+                result.textContent = "Không thể chuyển đổi dữ liệu này.";
+                message.textContent = "Vui lòng chỉ nhập số nguyên hợp lệ.";
+                return;
+            }
+
+            try {
+                let output = numberToWords(value);
+
+                if (currencyMode.checked) {
+                    output += " đồng";
+                }
+
+                result.textContent = output;
+                message.textContent = "Chuyển đổi thành công!";
+
+            } catch (error) {
+                result.textContent = error.message;
+                message.textContent = "Vui lòng kiểm tra lại số đã nhập.";
+            }
+        }
+
+        document.getElementById("convertBtn").addEventListener("click", convertNumber);
+
+        numberInput.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                convertNumber();
+            }
+        });
+
+        document.getElementById("clearBtn").addEventListener("click", function () {
+            numberInput.value = "";
+            result.textContent = "Kết quả sẽ hiển thị tại đây.";
+            message.textContent = "";
+            currencyMode.checked = false;
+            numberInput.focus();
+        });
+
+        document.getElementById("copyBtn").addEventListener("click", async function () {
+            const text = result.textContent;
+
+            if (
+                !text ||
+                text === "Kết quả sẽ hiển thị tại đây." ||
+                text === "Vui lòng nhập số cần chuyển đổi." ||
+                text === "Không thể chuyển đổi dữ liệu này."
+            ) {
+                message.textContent = "Chưa có kết quả để sao chép.";
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(text);
+                message.textContent = "Đã sao chép kết quả!";
+            } catch (error) {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                textarea.remove();
+
+                message.textContent = "Đã sao chép kết quả!";
+            }
+        });
+
+        document.querySelectorAll(".example-btn").forEach(function (button) {
+            button.addEventListener("click", function () {
+                numberInput.value = this.dataset.number;
+                convertNumber();
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
